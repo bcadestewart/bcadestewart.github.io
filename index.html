@@ -277,7 +277,7 @@
     .points div { display: grid; gap: 2px; }
     .points dt { font-size: .9375rem; font-weight: 580; color: var(--text); }
     .points dd { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--text-2); }
-    .flagship-actions { margin-top: 30px; }
+    .flagship-actions { margin-top: 30px; display:flex; flex-wrap:wrap; gap:12px; }
     .stack { margin: 18px 0 0; color: var(--text-3); font-size: .875rem; line-height: 1.5; }
     .stack span { color: var(--text-2); }
 
@@ -477,12 +477,13 @@
             <p class="flagship-kind">Path of Exile wealth tracker</p>
             <p class="flagship-desc">A full-stack app that prices a player’s stash with live market data and charts net worth over time. Built and deployed from frontend to backend.</p>
             <dl class="points">
-              <div><dt>Secure sign-in</dt><dd>OAuth 2.1 with PKCE and token refresh; access tokens stay server-side behind an httpOnly session cookie.</dd></div>
+              <div><dt>Secure sign-in</dt><dd>OAuth 2.1 with PKCE and token refresh. Access tokens stay on the server behind an HttpOnly session cookie.</dd></div>
               <div><dt>Reliable API use</dt><dd>Reads account, IP, and client rate-limit headers, then queues requests through cooldowns.</dd></div>
               <div><dt>Useful history</dt><dd>Cached poe.ninja pricing and SQLite snapshots power the stash breakdown and wealth chart.</dd></div>
             </dl>
             <div class="flagship-actions">
-              <a class="btn btn-primary" href="https://exilebank.vercel.app/" target="_blank" rel="noopener noreferrer">Open ExileBank <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="btn btn-glass glass" href="engineering.html">Engineering notes</a>
+              <a class="btn btn-primary" href="https://exilebank.vercel.app/demo" target="_blank" rel="noopener noreferrer">Try the sample <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
             <p class="stack"><span>Built with</span> React + Vite, Node + Express, SQLite, OAuth 2.1, Vercel + Railway</p>
           </div>
@@ -497,7 +498,7 @@
                 <p class="entry-kind">AI note-taking app</p>
               </div>
               <div class="entry-body">
-                <p class="entry-desc">A note editor with client-side routing, a FastAPI backend, and exports to TXT, PDF, PNG, and DOCX. Audio recording feeds an FFmpeg and Whisper transcription pipeline; notes can be summarized with the OpenAI API.</p>
+                <p class="entry-desc">A note editor with client-side routing, a FastAPI backend, and exports to TXT, PDF, PNG, and DOCX. FFmpeg and Whisper transcribe recordings. The OpenAI API can summarize the notes.</p>
                 <p class="entry-stack">React, FastAPI, Whisper, FFmpeg</p>
               </div>
               <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -510,9 +511,31 @@
               <div class="entry-body">
                 <p class="entry-desc">A decision-support app that scores weather and environmental risk for U.S. locations, then recommends local building codes. Integrated five public APIs, an interactive map, and PDF/CSV exports.</p>
                 <p class="entry-stack">Flask, SQLAlchemy, Leaflet, pytest + CI</p>
-                <details class="entry-notes"><summary>Engineering notes</summary><ul><li>Risk composite spans seven hazard categories.</li><li>GitHub Actions runs linting and tests on pull requests.</li><li>External APIs are isolated behind mocked pytest tests.</li></ul></details>
+                <details class="entry-notes"><summary>Engineering notes</summary><ul><li>Risk composite spans seven hazard categories.</li><li>GitHub Actions runs linting and tests on pull requests.</li><li>External APIs are isolated behind mocked pytest tests.</li><li><a href="engineering.html#gad">How I handled a slow weather service</a></li></ul></details>
               </div>
               <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </li>
+            <li class="entry">
+              <div class="entry-head">
+                <h4 class="entry-name"><a href="engineering.html#ursa">Ursa</a></h4>
+                <p class="entry-kind">Physics library prototype</p>
+              </div>
+              <div class="entry-body">
+                <p class="entry-desc">A standalone simulation library for testing collisions and character movement. Fixed steps and recorded inputs make it possible to replay a scene and compare worker configurations.</p>
+                <p class="entry-stack">C++20, parallel simulation, collision detection</p>
+              </div>
+              <span class="entry-source" aria-hidden="true">Read notes →</span>
+            </li>
+            <li class="entry">
+              <div class="entry-head">
+                <h4 class="entry-name"><a href="engineering.html#undertone">Undertone</a></h4>
+                <p class="entry-kind">Desktop audio editor</p>
+              </div>
+              <div class="entry-body">
+                <p class="entry-desc">An editor for layering sound effects, arranging tracks and exporting mixes. Each WAV can stay paired with its editable project and the source samples needed to rebuild it.</p>
+                <p class="entry-stack">Audio processing, timeline editing, WAV export</p>
+              </div>
+              <span class="entry-source" aria-hidden="true">Read notes →</span>
             </li>
             <li class="entry">
               <div class="entry-head">

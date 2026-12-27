@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Engineering notes · Brandon Stewart</title>
-<meta name="description" content="How ExileBank handles missing prices, how a team app recovers from a slow weather service, and what I test in my systems projects.">
+<meta name="description" content="Test a rotating collision in Ursa, explore missing prices in ExileBank and follow a regression from the first symptom to a repeatable check.">
 <link rel="canonical" href="https://bcadestewart.github.io/engineering.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/MonaSans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,13 +38,17 @@ svg{display:block;width:100%;height:auto}.axis{display:flex;justify-content:spac
 <body>
 <header><nav class="shell" aria-label="Engineering notes">
 <a href="./#work">← Brandon Stewart</a>
-<a href="#exilebank">ExileBank</a><a href="#zombie-fps">Test Lab</a><a href="#gad">GAD</a><a href="#systems">Systems</a><a href="Brandon_Stewart_Resume.pdf">Résumé</a>
+<a href="#ursa">Ursa</a><a href="#exilebank">ExileBank</a><a href="#zombie-fps">Test Lab</a><a href="#systems">Systems</a><a href="Brandon_Stewart_Resume.pdf">Résumé</a>
 </nav></header>
 <main class="shell">
+<section class="hero" id="ursa">
+<div><span class="kicker">01 / Ursa &nbsp; · &nbsp; C++20 physics</span><h1>What happens between two frames?</h1><p class="lede">In a half turn, a bar can strike a post and finish exactly where it started. Change the sampling interval to see which tests catch the collision.</p><div class="row"><a class="btn primary" href="ursa.html">Run the interactive test →</a><a class="btn" href="#replay">How replay works ↓</a></div><p class="small sub">The example uses a separate 2D model. The C++ library remains private.</p></div>
+<a href="ursa.html" style="display:block;min-width:0" aria-label="Try the half-turn collision demonstration"><svg viewBox="0 0 560 368" style="display:block;width:100%;height:auto;border-radius:18px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="ursa-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#253747" stroke-width="1"/></pattern></defs><rect width="560" height="368" fill="#0e1925"/><rect width="560" height="368" fill="url(#ursa-grid)"/><g transform="translate(280 187)"><circle r="143" stroke-dasharray="4 5" stroke="#587993" fill="#3979bd" fill-opacity=".08"/><path d="M-184 0H184 M0 -159V151" stroke="#406582" stroke-dasharray="4 5"/><path d="M-165 0A165 165 0 0 1 165 0" stroke="#3e617f" fill="none" stroke-width="2"/><path d="M-36 -161A165 165 0 0 1 36 -161" stroke="#ffc376" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-36 -161L0 0 36 -161" stroke="#ffc376" stroke-dasharray="4 4" fill="none"/><rect x="-142" y="-8.2" width="284" height="16.4" fill="none" stroke="#90abc5" stroke-dasharray="5 4"/><rect x="-142" y="-8.2" width="284" height="16.4" transform="rotate(-46)" fill="#a9ddff" stroke="#d2edff"/><circle r="10" fill="#102635" stroke="#cce9ff" stroke-width="2"/><circle r="3" fill="#b7dbff"/><circle cy="-105" r="15" fill="#684326" stroke="#ffc376" stroke-width="2"/><circle cy="-105" r="4" fill="#ffca88"/><path d="M20 -105H162" stroke="#eaba70" stroke-dasharray="4 5"/><g font-family="monospace" font-size="15" fill="#b8cddd"><text x="172" y="-100" fill="#ffc376">POST</text><text x="-235" y="5">180°</text><text x="193" y="5">0°</text><text x="-246" y="151">HALF TURN</text><text x="108" y="151" fill="#ffc376">CONTACT   77.4°</text></g></g></svg></a>
+</section>
 <section class="hero" id="exilebank">
 <div>
-<span class="kicker">01 / ExileBank &nbsp; · &nbsp; Full stack</span>
-<h1>What is a stash worth when a price is missing?</h1>
+<span class="kicker">02 / ExileBank &nbsp; · &nbsp; Full stack</span>
+<h2>What is a stash worth when a price is missing?</h2>
 <p class="lede">Players collect hundreds of items across different tabs. I built a tracker that turns those stacks into one estimate and lets a player trace the number back to individual items.</p>
 <div class="row"><a class="btn primary" href="https://exilebank.vercel.app/demo">Explore the sample ↗</a><a class="btn" href="#tour">Two-minute tour ↓</a></div>
 </div>
@@ -91,17 +95,27 @@ svg{display:block;width:100%;height:auto}.axis{display:flex;justify-content:spac
 </div>
 <p class="pull">I tested the sample against fixed totals for all eight tabs, the one missing price and the seven dates. A separate failure test checks that an unsuccessful price refresh preserves the original fetch time.</p>
 </section>
+
 <section id="zombie-fps" class="hero">
 <div>
-<span class="kicker">02 / Zombie-FPS &nbsp; · &nbsp; QA engineering</span>
+<span class="kicker">03 / Zombie-FPS &nbsp; · &nbsp; QA engineering</span>
 <h2>What made the floor flash when I walked?</h2>
 <p class="lede">The renderer had room for 16 lamps. A small camera movement could swap one lamp for another. I built a repeatable walk to measure each jump in brightness and check the fix.</p>
 <div class="row"><a class="btn primary" href="projects/zombie-fps/">Explore the Test Lab</a><a class="btn" href="projects/zombie-fps/#lighting">Try the lighting test</a></div>
 </div>
 <a href="projects/zombie-fps/" aria-label="Read the Zombie-FPS Test Lab case study" style="display:block;min-width:0"><img src="projects/zombie-fps/levee-road.png" alt="Test Lab cover showing a night scene on Levee Road" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px"></a>
 </section>
+<section id="systems">
+<span class="kicker">04 / Systems &amp; tools</span>
+<h2>Two ways to make a result repeatable.</h2>
+<div class="pair">
+<article id="replay"><h3>Ursa replay</h3><p class="small">C++20 · Physics prototype</p><p>When two simulations diverge, how do you isolate the step where they split? Ursa advances at fixed time steps and supports replay. I can compare the same motion with different worker counts and test collisions on rotated platforms.</p><p>One benchmark advances 4,096 walking capsules with one worker and then four. Its unit is simulation time per step. Rendering and game logic are outside that measurement.</p></article>
+<article id="undertone"><h3>Undertone</h3><p class="small">Desktop software · Audio production</p><p>A finished WAV can’t tell you how to change one layer. Undertone keeps the editable project alongside the rendered sound, so a mix can be reopened and exported as separate tracks.</p><p>Its package workflow collects referenced sample files for the next machine. A separate monitor level lets me change playback volume while keeping the exported mix consistent.</p></article>
+</div>
+<p class="pull">Ursa and Undertone are private projects developed with AI assistance. I’m happy to discuss the design decisions, tradeoffs and tests.</p>
+</section>
 <section id="gad">
-<span class="kicker">03 / Geospatial Architecture Database &nbsp; · &nbsp; Team of three</span>
+<span class="kicker">05 / Geospatial Architecture Database &nbsp; · &nbsp; Team of three</span>
 <h2>One slow weather service could stop a risk report.</h2>
 <p class="lede">Our Texas State capstone combined five public sources to score seven hazards for a U.S. address. My work focused on the Flask backend, exports and automated testing.</p>
 <div class="pair">
@@ -109,15 +123,6 @@ svg{display:block;width:100%;height:auto}.axis{display:flex;justify-content:spac
 <div><h3>Reproduce it in tests</h3><p>I added 36 initial pytest cases covering routes, utilities and PDF exports. Mocked external services let us exercise failure paths. GitHub Actions checked changes against Python 3.10 and 3.12.</p></div>
 </div>
 <div class="row pull"><a href="https://github.com/bcadestewart/Group_15_GAD">Project on GitHub ↗</a><a href="https://github.com/bcadestewart/Group_15_GAD/pull/5">Change #5</a><a href="https://github.com/bcadestewart/Group_15_GAD/pull/13">Change #13</a><a href="https://github.com/bcadestewart/Group_15_GAD/pull/15">Change #15</a></div>
-</section>
-<section id="systems">
-<span class="kicker">04 / Systems &amp; tools</span>
-<h2>Two ways to make a result repeatable.</h2>
-<div class="pair">
-<article id="ursa"><h3>Ursa</h3><p class="small">C++20 · Physics prototype</p><p>When two simulations diverge, how do you isolate the step where they split? Ursa advances at fixed time steps and supports replay. I can compare the same motion with different worker counts and test collisions on rotated platforms.</p><p>One benchmark advances 4,096 walking capsules with one worker and then four. Its unit is simulation time per step. Rendering and game logic are outside that measurement.</p></article>
-<article id="undertone"><h3>Undertone</h3><p class="small">Desktop software · Audio production</p><p>A finished WAV can’t tell you how to change one layer. Undertone keeps the editable project alongside the rendered sound, so a mix can be reopened and exported as separate tracks.</p><p>Its package workflow collects referenced sample files for the next machine. A separate monitor level lets me change playback volume while keeping the exported mix consistent.</p></article>
-</div>
-<p class="pull">Ursa and Undertone are private projects developed with AI assistance. I’m happy to discuss the design decisions, tradeoffs and tests.</p>
 </section>
 </main>
 <footer class="shell"><p>Brandon Stewart · San Marcos, Texas</p><div class="row"><a href="./#work">All work</a><a href="Brandon_Stewart_Resume.pdf">Résumé</a><a href="mailto:bcadestewart@outlook.com">Email me</a></div></footer>

@@ -455,6 +455,18 @@
           <p>A mix of shipped products, applied AI, and systems projects. Each one started with a question worth solving.</p>
         </div>
 
+        <article class="flagship" aria-labelledby="ursa-title" style="margin-bottom:32px">
+          <a href="ursa.html" aria-label="Try the interactive half-turn test" style="display:block;min-width:0"><svg viewBox="0 0 560 368" style="display:block;width:100%;height:auto;border-radius:18px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="ursa-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#253747" stroke-width="1"/></pattern></defs><rect width="560" height="368" fill="#0e1925"/><rect width="560" height="368" fill="url(#ursa-grid)"/><g transform="translate(280 187)"><circle r="143" stroke-dasharray="4 5" stroke="#587993" fill="#3979bd" fill-opacity=".08"/><path d="M-184 0H184 M0 -159V151" stroke="#406582" stroke-dasharray="4 5"/><path d="M-165 0A165 165 0 0 1 165 0" stroke="#3e617f" fill="none" stroke-width="2"/><path d="M-36 -161A165 165 0 0 1 36 -161" stroke="#ffc376" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-36 -161L0 0 36 -161" stroke="#ffc376" stroke-dasharray="4 4" fill="none"/><rect x="-142" y="-8.2" width="284" height="16.4" fill="none" stroke="#90abc5" stroke-dasharray="5 4"/><rect x="-142" y="-8.2" width="284" height="16.4" transform="rotate(-46)" fill="#a9ddff" stroke="#d2edff"/><circle r="10" fill="#102635" stroke="#cce9ff" stroke-width="2"/><circle r="3" fill="#b7dbff"/><circle cy="-105" r="15" fill="#684326" stroke="#ffc376" stroke-width="2"/><circle cy="-105" r="4" fill="#ffca88"/><path d="M20 -105H162" stroke="#eaba70" stroke-dasharray="4 5"/><g font-family="monospace" font-size="15" fill="#b8cddd"><text x="172" y="-100" fill="#ffc376">POST</text><text x="-235" y="5">180°</text><text x="193" y="5">0°</text><text x="-246" y="151">HALF TURN</text><text x="108" y="151" fill="#ffc376">CONTACT   77.4°</text></g></g></svg></a>
+          <div class="flagship-copy">
+            <h3 class="flagship-title" id="ursa-title"><a href="ursa.html">Ursa</a></h3>
+            <p class="flagship-kind">C++20 physics library</p>
+            <p class="flagship-desc">A bar starts and ends a half turn clear of a post. In between, it hits. Try the test that exposes what a check at the two endpoints misses.</p>
+            <dl class="points"><div><dt>Collision detection</dt><dd>Compare individual positions with the full sweep and find the first contact.</dd></div><div><dt>Repeatable tests</dt><dd>A benchmark replays 720 simulation steps and compares runs with one and four workers.</dd></div></dl>
+            <div class="flagship-actions"><a class="btn btn-primary" href="ursa.html">Try the collision test</a><a class="btn btn-glass glass" href="engineering.html#ursa">Engineering notes</a></div>
+            <p class="stack"><span>Built with</span> C++20, CMake, CTest, Python</p>
+          </div>
+        </article>
+
         <article class="flagship" aria-labelledby="exilebank-title">
           <div class="flagship-media">
             <div class="window">
@@ -482,7 +494,7 @@
               <div><dt>Useful history</dt><dd>Cached poe.ninja pricing and SQLite snapshots power the stash breakdown and wealth chart.</dd></div>
             </dl>
             <div class="flagship-actions">
-              <a class="btn btn-glass glass" href="engineering.html">Engineering notes</a>
+              <a class="btn btn-glass glass" href="engineering.html#exilebank">Engineering notes</a>
               <a class="btn btn-primary" href="https://exilebank.vercel.app/demo" target="_blank" rel="noopener noreferrer">Try the sample <svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
             <p class="stack"><span>Built with</span> React + Vite, Node + Express, SQLite, OAuth 2.1, Vercel + Railway</p>
@@ -518,29 +530,6 @@
                 <p class="entry-stack">React, FastAPI, Whisper, FFmpeg</p>
               </div>
               <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-            <li class="entry">
-              <div class="entry-head">
-                <h4 class="entry-name"><a href="https://github.com/bcadestewart/Group_15_GAD" target="_blank" rel="noopener noreferrer">Geospatial Architecture Database<span class="sr-only"> on GitHub</span></a></h4>
-                <p class="entry-kind">Capstone, grade A, team of three</p>
-              </div>
-              <div class="entry-body">
-                <p class="entry-desc">A decision-support app that scores weather and environmental risk for U.S. locations, then recommends local building codes. Integrated five public APIs, an interactive map, and PDF/CSV exports.</p>
-                <p class="entry-stack">Flask, SQLAlchemy, Leaflet, pytest + CI</p>
-                <details class="entry-notes"><summary>Engineering notes</summary><ul><li>Risk composite spans seven hazard categories.</li><li>GitHub Actions runs linting and tests on pull requests.</li><li>External APIs are isolated behind mocked pytest tests.</li><li><a href="engineering.html#gad">How I handled a slow weather service</a></li></ul></details>
-              </div>
-              <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-            <li class="entry">
-              <div class="entry-head">
-                <h4 class="entry-name"><a href="engineering.html#ursa">Ursa</a></h4>
-                <p class="entry-kind">Physics library prototype</p>
-              </div>
-              <div class="entry-body">
-                <p class="entry-desc">A standalone simulation library for testing collisions and character movement. Fixed steps and recorded inputs make it possible to replay a scene and compare worker configurations.</p>
-                <p class="entry-stack">C++20, parallel simulation, collision detection</p>
-              </div>
-              <span class="entry-source" aria-hidden="true">Read notes →</span>
             </li>
             <li class="entry">
               <div class="entry-head">
@@ -592,6 +581,18 @@
               <div class="entry-body">
                 <p class="entry-desc">A command-line tool that models CPU cache behavior against configurable memory-address traces. Also built a 4-bit ALU in Verilog.</p>
                 <p class="entry-stack">Python, Verilog</p>
+              </div>
+              <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </li>
+            <li class="entry">
+              <div class="entry-head">
+                <h4 class="entry-name"><a href="https://github.com/bcadestewart/Group_15_GAD" target="_blank" rel="noopener noreferrer">Geospatial Architecture Database<span class="sr-only"> on GitHub</span></a></h4>
+                <p class="entry-kind">Capstone, grade A, team of three</p>
+              </div>
+              <div class="entry-body">
+                <p class="entry-desc">A decision-support app that scores weather and environmental risk for U.S. locations, then recommends local building codes. Integrated five public APIs, an interactive map, and PDF/CSV exports.</p>
+                <p class="entry-stack">Flask, SQLAlchemy, Leaflet, pytest + CI</p>
+                <details class="entry-notes"><summary>Engineering notes</summary><ul><li>Risk composite spans seven hazard categories.</li><li>GitHub Actions runs linting and tests on pull requests.</li><li>External APIs are isolated behind mocked pytest tests.</li><li><a href="engineering.html#gad">How I handled a slow weather service</a></li></ul></details>
               </div>
               <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </li>

@@ -261,6 +261,10 @@
     .segmented button:hover { color: var(--text); }
     .segmented button[aria-pressed="true"] { background: rgba(255, 255, 255, .13); color: var(--text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); }
     .segmented button:focus-visible { border-radius: 999px; }
+    @media (max-width: 420px) {
+      #exilebank .segmented { gap: 1px; }
+      #exilebank .segmented button { padding: 0 clamp(5px, calc(10vw - 27px), 12px); font-size: .75rem; min-height: 38px; }
+    }
     .no-js-hide { display: none; }
     .js .no-js-hide { display: inline-flex; }
 
@@ -467,21 +471,21 @@
           </div>
         </article>
 
-        <article class="flagship" aria-labelledby="exilebank-title">
+        <article class="flagship" id="exilebank" aria-labelledby="exilebank-title" style="scroll-margin-top:90px">
           <div class="flagship-media">
             <div class="window">
               <div class="window-bar" aria-hidden="true">
                 <span class="window-dots"><i></i><i></i><i></i></span>
                 <span class="window-url">exilebank.vercel.app</span>
               </div>
-              <a class="window-body" id="screen-link" href="img/exilebank-stash.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the stash tracker screenshot at full size">
-                <img id="screen-image" src="img/exilebank-stash.jpg" width="1400" height="1086" alt="ExileBank stash page showing net worth, tracked tabs, and priced Path of Exile items">
+              <a class="window-body" id="screen-link" href="img/exilebank-home.jpg?v=876890d9" target="_blank" rel="noopener noreferrer" aria-label="Open the home page screenshot at full size">
+                <img id="screen-image" src="img/exilebank-home.jpg?v=876890d9" width="1860" height="1379" loading="lazy" decoding="async" alt="ExileBank’s public homepage with currency prices and seven-day trends">
               </a>
             </div>
             <div class="segmented no-js-hide" role="group" aria-label="Choose an ExileBank screen">
-              <button type="button" aria-pressed="true" data-src="img/exilebank-stash.jpg" data-w="1400" data-h="1086" data-label="stash tracker" data-alt="ExileBank stash page showing net worth, tracked tabs, and priced Path of Exile items">Stash</button>
-              <button type="button" aria-pressed="false" data-src="img/exilebank-wealth.jpg" data-w="1400" data-h="794" data-label="wealth chart" data-alt="ExileBank chart showing net worth over time">Wealth chart</button>
-              <button type="button" aria-pressed="false" data-src="img/exilebank-home.jpg" data-w="800" data-h="472" data-label="home page" data-alt="ExileBank home page with feature cards for stash, economy, and leaderboard">Home</button>
+              <button type="button" aria-pressed="true" data-src="img/exilebank-home.jpg?v=876890d9" data-w="1860" data-h="1379" data-label="home page" data-alt="ExileBank’s public homepage with currency prices and seven-day trends">Home</button>
+              <button type="button" aria-pressed="false" data-src="img/exilebank-stash.jpg?v=e8eec135" data-w="1860" data-h="1236" data-label="sample stash" data-alt="A sample inventory worth 535.5 divines, with eight color-coded stash tabs">Sample stash</button>
+              <button type="button" aria-pressed="false" data-src="img/exilebank-wealth.jpg?v=865be08d" data-w="1860" data-h="1146" data-label="wealth chart" data-alt="ExileBank chart comparing a sample stash at seven points in time">Wealth chart</button>
             </div>
           </div>
           <div class="flagship-copy">
@@ -891,7 +895,7 @@
       const screenLink = document.querySelector('#screen-link');
       const screenImage = document.querySelector('#screen-image');
       const screenButtons = Array.from(document.querySelectorAll('.segmented button'));
-      let ratio = 1400 / 1086;
+      let ratio = Number(screenImage.getAttribute('width')) / Number(screenImage.getAttribute('height'));
       const sizeWindow = () => { screenLink.style.height = `${screenLink.getBoundingClientRect().width / ratio}px`; };
       sizeWindow();
       new ResizeObserver(sizeWindow).observe(document.querySelector('.flagship-media'));
@@ -899,10 +903,11 @@
         button.addEventListener('click', () => {
           if (button.getAttribute('aria-pressed') === 'true') return;
           screenButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-          ratio = Number(button.dataset.w) / Number(button.dataset.h);
           const next = new Image();
           next.src = button.dataset.src;
           const swap = () => {
+            if (button.getAttribute('aria-pressed') !== 'true') return;
+            ratio = Number(button.dataset.w) / Number(button.dataset.h);
             screenImage.src = button.dataset.src;
             screenImage.width = Number(button.dataset.w);
             screenImage.height = Number(button.dataset.h);

@@ -114,7 +114,7 @@ function drawMap(ctx, nodes, frame, mode, selected) {
   const size = ctx.canvas.width;
   ctx.setTransform(size / 600, 0, 0, size / 600, 0, 0);
   ctx.clearRect(0, 0, 600, 600);
-  ctx.font = '500 16px ui-monospace, Menlo, monospace';
+  ctx.font = '500 11pt ui-monospace, Menlo, monospace';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
   ctx.strokeStyle = '#344349';

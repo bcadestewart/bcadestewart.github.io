@@ -52,7 +52,7 @@
     body {
       margin: 0; min-width: 320px; background: var(--bg); color: var(--text);
       font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 1.0625rem; line-height: 1.6; font-weight: 400;
+      font-size: calc(1.0625rem - 1pt); line-height: 1.6; font-weight: 400;
       -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
     }
     body.has-dialog { overflow: hidden; }
@@ -69,7 +69,7 @@
     }
     .skip-link {
       position: fixed; z-index: 60; top: 12px; left: 12px; padding: 10px 16px;
-      border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none;
+      border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 550; text-decoration: none;
       transform: translateY(-200%); transition: transform .2s var(--ease);
     }
     .skip-link:focus { transform: none; }
@@ -93,12 +93,12 @@
     .site-header > * { pointer-events: auto; }
     .wordmark {
       justify-self: start; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
-      border-radius: 999px; text-decoration: none; font-size: .9375rem; font-weight: 560; letter-spacing: -.01em;
+      border-radius: 999px; text-decoration: none; font-size: calc(.9375rem - 1pt); font-weight: 510; letter-spacing: -.01em;
     }
     .nav { display: flex; gap: 2px; padding: 4px; border-radius: 999px; }
     .nav a {
       display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px;
-      color: var(--text-2); text-decoration: none; font-size: .875rem; font-weight: 520;
+      color: var(--text-2); text-decoration: none; font-size: calc(.875rem - 1pt); font-weight: 470;
       transition: color .2s ease, background-color .25s ease;
     }
     .nav a:hover { color: var(--text); }
@@ -118,12 +118,12 @@
     }
     .art-statement {
       max-width: 18ch; margin: 0;
-      font-size: clamp(2.4rem, 6vw, 5.5rem); font-weight: 300; font-stretch: 112%;
+      font-size: calc(clamp(2.4rem, 6vw, 5.5rem) - 1pt); font-weight: 300; font-stretch: 112%;
       line-height: 1.04; letter-spacing: -.045em;
     }
     .copyright-notice {
       max-width: 66ch; margin: clamp(28px, 4vw, 46px) 0 0;
-      color: var(--text-3); font-size: .875rem; line-height: 1.6;
+      color: var(--text-3); font-size: calc(.875rem - 1pt); line-height: 1.6;
     }
 
     .gallery-wrap { padding: clamp(70px, 8vw, 120px) 0 clamp(90px, 10vw, 150px); }
@@ -138,8 +138,8 @@
     .art-open:hover img { transform: scale(1.012); filter: brightness(1.04); }
     .art-open:focus-visible { border-radius: 2px; }
     .art-caption { display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 14px; }
-    .art-name { margin: 0; font-size: 1rem; font-weight: 520; letter-spacing: -.01em; }
-    .art-number { color: var(--text-3); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+    .art-name { margin: 0; font-size: calc(1rem - 1pt); font-weight: 470; letter-spacing: -.01em; }
+    .art-number { color: var(--text-3); font-size: calc(.8125rem - 1pt); font-variant-numeric: tabular-nums; }
 
     .lightbox {
       width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0;
@@ -148,20 +148,20 @@
     .lightbox::backdrop { background: rgba(0, 0, 0, .93); }
     .lightbox-inner { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 72px clamp(18px, 5vw, 72px) 82px; }
     .lightbox-image { max-width: 100%; max-height: calc(100vh - 154px); width: auto; height: auto; object-fit: contain; box-shadow: 0 30px 100px rgba(0, 0, 0, .55); }
-    .lightbox-title { position: absolute; left: clamp(20px, 4vw, 56px); bottom: 28px; margin: 0; color: var(--text-2); font-size: .9375rem; }
+    .lightbox-title { position: absolute; left: clamp(20px, 4vw, 56px); bottom: 28px; margin: 0; color: var(--text-2); font-size: calc(.9375rem - 1pt); }
     .lightbox-close, .lightbox-nav {
       position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px;
       padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(20, 20, 22, .74);
       color: var(--text); cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     }
-    .lightbox-close { top: 18px; right: 18px; font-size: 1.5rem; }
-    .lightbox-nav { top: 50%; transform: translateY(-50%); font-size: 1.5rem; }
+    .lightbox-close { top: 18px; right: 18px; font-size: calc(1.5rem - 1pt); }
+    .lightbox-nav { top: 50%; transform: translateY(-50%); font-size: calc(1.5rem - 1pt); }
     .lightbox-prev { left: 18px; }
     .lightbox-next { right: 18px; }
     .lightbox-close:hover, .lightbox-nav:hover { background: rgba(255, 255, 255, .14); }
 
     .site-footer { border-top: 1px solid var(--line); }
-    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px 0; color: var(--text-3); font-size: .875rem; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px 0; color: var(--text-3); font-size: calc(.875rem - 1pt); }
     .footer-row p { margin: 0; }
     .footer-row a { color: var(--text-2); text-decoration: none; }
     .footer-row a:hover { color: var(--text); }
@@ -180,7 +180,7 @@
       .wordmark { display: none; }
       .site-header { grid-template-columns: 1fr auto; }
       .nav { justify-self: start; }
-      .nav a { padding: 0 9px; font-size: .8125rem; }
+      .nav a { padding: 0 9px; font-size: calc(.8125rem - 1pt); }
       .gallery { columns: 1; }
       .art-card.featured { column-span: none; }
       .lightbox-inner { padding-inline: 12px; }

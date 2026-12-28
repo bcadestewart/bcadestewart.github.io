@@ -465,8 +465,8 @@
           <div class="flagship-copy">
             <h3 class="flagship-title" id="ursa-title"><a href="ursa.html">Ursa</a></h3>
             <p class="flagship-kind">C++20 physics library</p>
-            <p class="flagship-desc">A bar starts and ends a half turn clear of a post. In between, it hits. Try the test that exposes what a check at the two endpoints misses.</p>
-            <dl class="points"><div><dt>Collision detection</dt><dd>Compare individual positions with the full sweep and find the first contact.</dd></div><div><dt>Repeatable tests</dt><dd>A benchmark replays 720 simulation steps and compares runs with one and four workers.</dd></div></dl>
+            <p class="flagship-desc">I built Ursa to simulate how objects move and collide in games. The library handles rigid bodies, joints, and character movement without third-party dependencies.</p>
+            <dl class="points"><div><dt>Collisions between frames</dt><dd>Ursa tracks a rotating bar through its entire turn to find the angle where it first touches a post.</dd></div><div><dt>Testing parallel simulations</dt><dd>I run the same simulation with one thread and then four, comparing each step to see whether the results change.</dd></div></dl>
             <div class="flagship-actions"><a class="btn btn-primary" href="ursa.html">Try the collision test</a><a class="btn btn-glass glass" href="engineering.html#ursa">Engineering notes</a></div>
             <p class="stack"><span>Built with</span> C++20, CMake, CTest, Python</p>
           </div>
@@ -513,7 +513,7 @@
           <div class="flagship-copy">
             <h3 class="flagship-title" id="zombie-fps-title"><a href="projects/zombie-fps/"><span style="white-space:nowrap">Zombie-FPS</span> <span style="white-space:nowrap">Test Lab</span></a></h3>
             <p class="flagship-kind">Game development &amp; automated testing</p>
-            <p class="flagship-desc">The floor in my co-op shooter flashed when I walked. I built a test client to capture issues during play and a regression test that checks floor lighting at 1,261 positions.</p>
+            <p class="flagship-desc">I built a test client to capture issues during play and a regression test that checks floor lighting at 1,261 positions.</p>
             <div class="flagship-actions">
               <a class="btn btn-primary" href="projects/zombie-fps/">View case study</a>
               <a class="btn btn-glass glass" href="projects/zombie-fps/#lighting">Try the lighting test</a>
@@ -525,17 +525,6 @@
         <div class="more">
           <h3 class="more-title">More projects</h3>
           <ul class="index" role="list">
-            <li class="entry">
-              <div class="entry-head">
-                <h4 class="entry-name"><a href="https://github.com/bcadestewart/NotaBookPlus" target="_blank" rel="noopener noreferrer">NotaBookPlus<span class="sr-only"> on GitHub</span></a></h4>
-                <p class="entry-kind">AI note-taking app</p>
-              </div>
-              <div class="entry-body">
-                <p class="entry-desc">A note editor with client-side routing, a FastAPI backend, and exports to TXT, PDF, PNG, and DOCX. FFmpeg and Whisper transcribe recordings. The OpenAI API can summarize the notes.</p>
-                <p class="entry-stack">React, FastAPI, Whisper, FFmpeg</p>
-              </div>
-              <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
             <li class="entry">
               <div class="entry-head">
                 <h4 class="entry-name"><a href="engineering.html#undertone">Undertone</a></h4>
@@ -569,35 +558,12 @@
             </li>
             <li class="entry">
               <div class="entry-head">
-                <h4 class="entry-name"><a href="chess/">Java Chess<span class="sr-only">, playable game</span></a></h4>
-                <p class="entry-kind">Search agent</p>
-              </div>
-              <div class="entry-body">
-                <p class="entry-desc">A legal chess engine you can play in the browser. The agent searches with negamax and alpha-beta pruning. The Java version checks the same rules with perft on every push.</p>
-                <p class="entry-stack">JavaScript, Java, Swing</p>
-              </div>
-              <span class="entry-source" aria-hidden="true">Play <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-            <li class="entry">
-              <div class="entry-head">
                 <h4 class="entry-name"><a href="https://github.com/bcadestewart/Python_CacheSim" target="_blank" rel="noopener noreferrer">CPU Cache Simulator<span class="sr-only"> on GitHub</span></a></h4>
                 <p class="entry-kind">Computer architecture</p>
               </div>
               <div class="entry-body">
                 <p class="entry-desc">A command-line tool that models CPU cache behavior against configurable memory-address traces. Also built a 4-bit ALU in Verilog.</p>
                 <p class="entry-stack">Python, Verilog</p>
-              </div>
-              <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-            <li class="entry">
-              <div class="entry-head">
-                <h4 class="entry-name"><a href="https://github.com/bcadestewart/Group_15_GAD" target="_blank" rel="noopener noreferrer">Geospatial Architecture Database<span class="sr-only"> on GitHub</span></a></h4>
-                <p class="entry-kind">Capstone, grade A, team of three</p>
-              </div>
-              <div class="entry-body">
-                <p class="entry-desc">A decision-support app that scores weather and environmental risk for U.S. locations, then recommends local building codes. Integrated five public APIs, an interactive map, and PDF/CSV exports.</p>
-                <p class="entry-stack">Flask, SQLAlchemy, Leaflet, pytest + CI</p>
-                <details class="entry-notes"><summary>Engineering notes</summary><ul><li>Risk composite spans seven hazard categories.</li><li>GitHub Actions runs linting and tests on pull requests.</li><li>External APIs are isolated behind mocked pytest tests.</li><li><a href="engineering.html#gad">How I handled a slow weather service</a></li></ul></details>
               </div>
               <span class="entry-source" aria-hidden="true">GitHub <svg class="icon" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </li>

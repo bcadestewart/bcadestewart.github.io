@@ -63,10 +63,10 @@ dd{margin:0;font:550 calc(.9rem - 1pt)/1.4 var(--mono);font-variant-numeric:tabu
 .explain strong{font-weight:570;color:white}
 details{font-size:calc(.93rem - 1pt);margin-top:18px}summary{cursor:pointer;color:var(--cold);padding:9px 0}
 .formula{background:#101b27;border-left:3px solid #557fa4;padding:15px;font:normal calc(.88rem - 1pt)/1.5 var(--mono);color:#d5ebff;overflow-wrap:anywhere;margin:10px 0}
-.checks{padding-top:38px}.checks h2{font-size:calc(2rem - 1pt)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.checks{padding-top:38px}.checks h2{font-size:calc(2rem - 1pt)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:24px}
 .grid article{border-top:1px solid var(--border);padding:20px 0}
 .grid h3{font-size:calc(1.24rem - 1pt);letter-spacing:-.01em;margin-bottom:12px}
-.grid p{font-size:calc(.96rem - 1pt)}.grid a{font-size:calc(.9rem - 1pt);display:inline-block;margin-top:14px}
+.grid p{font-size:calc(1rem - 1pt)}.grid p+p{margin-top:12px}.grid a{font-size:calc(.9rem - 1pt);display:inline-block;margin-top:14px}
 footer{justify-content:space-between;color:var(--muted);font-size:calc(.85rem - 1pt);padding:24px 0 36px;border-top:1px solid var(--border)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
 @media(max-width:920px){.intro{grid-template-columns:1fr;gap:20px}.intro p{max-width:65ch}.lab{grid-template-columns:1fr}.scene{order:1}.transport{order:2}.panel{order:3;border-left:0;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px 30px}.panel>div:first-child{grid-row:1/3}.panel dl{grid-column:2;grid-row:2/4}.panel p,.panel h2{max-width:50ch}.panel .field{justify-content:space-between}.grid{gap:16px}}
@@ -77,7 +77,7 @@ footer{justify-content:space-between;color:var(--muted);font-size:calc(.85rem - 
 @media(min-width:921px) and (max-height:835px){nav{min-height:50px}.intro{padding:18px 0}h1{font-size:calc(2.55rem - 1pt)}.panel{gap:9px;padding:17px 22px}.panel dl div{padding:7px 0}.panel p{font-size:calc(.86rem - 1pt)}#diagram{max-height:335px}.intro .kicker{margin-bottom:6px}.panel h2{font-size:calc(1.65rem - 1pt)}.transport{padding:10px 20px}}
 @media(max-width:650px){#diagram text,#pinLabel{font-size:calc(20px - 1pt)}#gapValue{font-size:calc(21px - 1pt)}.intro{padding:23px 0 19px}.intro .kicker{margin-bottom:8px}.intro p{font-size:calc(.97rem - 1pt)}.titleline{padding-top:12px}#cases{margin-bottom:11px}.legend{font-size:calc(.69rem - 1pt)}.scene{padding-bottom:0}#gapLabel{font-size:calc(16px - 1pt)}}
 </style></head><body>
-<header><nav class="wrap"><a class="home" href="https://bcadestewart.github.io/"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" stroke="#527492" fill="#152638"/><path d="M7 25 16 12 28 15M16 12l6 15" fill="none" stroke="#a6d8ff" stroke-width="1.5"/><g fill="#a6d8ff"><circle cx="7" cy="25" r="2.3"/><circle cx="16" cy="12" r="2.5"/><circle cx="22" cy="27" r="2.3"/></g><circle cx="28" cy="15" r="2.7" fill="#ffc376"/></svg>Brandon Stewart</a><a href="#test">Interactive test</a><a href="#method">Method</a><a href="#projects">More projects</a></nav></header>
+<header><nav class="wrap"><a class="home" href="https://bcadestewart.github.io/"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" stroke="#527492" fill="#152638"/><path d="M7 25 16 12 28 15M16 12l6 15" fill="none" stroke="#a6d8ff" stroke-width="1.5"/><g fill="#a6d8ff"><circle cx="7" cy="25" r="2.3"/><circle cx="16" cy="12" r="2.5"/><circle cx="22" cy="27" r="2.3"/></g><circle cx="28" cy="15" r="2.7" fill="#ffc376"/></svg>Brandon Stewart</a><a href="#test">Interactive test</a><a href="#method">Method</a><a href="#projects">Umbra &amp; Zombie-FPS</a></nav></header>
 <main class="wrap">
 <section class="intro"><div><span class="kicker">Ursa &nbsp; / &nbsp; Physics testing</span><h1>The collision between two frames</h1></div><p>Rotate the blue bar halfway around its pivot. The start and end positions both clear the post. A test that only checks those two positions misses the collision.</p></section>
 <section id="test" aria-label="Interactive collision experiment">
@@ -135,11 +135,23 @@ footer{justify-content:space-between;color:var(--muted);font-size:calc(.85rem - 
 </section>
 <section class="explain" id="role"><div><span class="kicker">Project ownership</span><h2>What I designed</h2></div><div><p>I designed the program structure and testing approach for Ursa. Across my projects I also design the UI, decide how coding agents interact in cloud workspaces and use different models to help implement changes.</p><p>This browser example illustrates one Ursa test with synthetic geometry and an independent 2D calculation. The C++ library is private.</p></div></section>
 <section class="explain" id="verification"><div><span class="kicker">Debugging a real failure</span><h2>A button that disappeared</h2></div><div><p>In Zombie-FPS, players could change the frame cap but the video menu had no Apply button. At smaller window sizes the explanation of when the change would save disappeared too. The fix placed Apply alongside Back, outside the scrolling list.</p><p>The regression test changes the cap, saves it, then reads it back before leaving the menu. It also checks reset and undo at 1280 × 720, 640 × 360 and in the compact interface. <strong>Finding the button alone would miss a broken save.</strong></p><p>Self-hosted Windows and Linux runners check changes in GitHub Actions. I reuse results only when the code and test conditions still match. A changed input means rerunning the affected checks.</p></div></section>
-<section class="checks" id="projects"><span class="kicker">Related work</span><h2>Three more ways to catch a regression</h2><div class="grid">
-<article><h3>Umbra and Zombie-FPS</h3><p>Compare how two play styles handle the same encounter. The editor pairs results by random seed and keeps invalid or missing runs separate. A missing run should never count as a loss.</p></article>
-<article><h3>Prompt Generator</h3><p>An assistant reads a brief and saves answers through the Model Context Protocol (MCP). If a launch fails, the draft should survive. Retrying the request must never start a second copy of the job.</p></article>
-<article><h3>ExileBank</h3><p>An item has no market quote. Does the rest of the inventory keep its value? The sample flags the missing price and keeps the unpriced stack out of the total.</p><a href="https://exilebank.vercel.app/demo">Open the sample inventory ↗</a></article>
-</div></section>
+<section class="checks" id="projects" aria-labelledby="projects-title">
+  <span class="kicker">Game development</span>
+  <h2 id="projects-title">Umbra and Zombie-FPS</h2>
+  <div class="grid">
+    <article>
+      <h3>Engine and level editor</h3>
+      <p>Umbra is the C++20 engine and level editor I’m building for Zombie-FPS. I use it to sculpt terrain, place encounters, and preview lighting. I can launch a solo playtest from the editor and adjust the map while I play.</p>
+      <p>Umbra uses Jolt for physics. In a separate benchmark, I test whether Jolt and Ursa both detect a sphere hitting a 6 cm wall at 240 m/s. At 60 simulation steps per second, the sphere can travel 4 meters in a single step.</p>
+    </article>
+    <article>
+      <h3>Co-op shooter</h3>
+      <p>Zombie-FPS is my first-person shooter for up to six players. In the campaign chapter <em>The Cut</em>, your squad can go on foot or take a truck. Driving saves time, but the engine noise attracts nearby infected.</p>
+      <p>When a truck hits an infected enemy, relative speed and contact angle determine the impulse. A glancing hit sends the enemy sideways. A head-on hit costs the truck more speed.</p>
+      <a href="projects/zombie-fps/">Explore the Zombie-FPS Test Lab →</a>
+    </article>
+  </div>
+</section>
 <noscript><p>The bar hits the post between 77.4° and 102.6° in the first scenario. Enable JavaScript to move the bar and try the other tests.</p></noscript>
 </main>
 <footer class="wrap"><span>Brandon Stewart &nbsp; / &nbsp; Engineering projects</span><a href="https://bcadestewart.github.io/engineering.html">Engineering notes ↗</a></footer>

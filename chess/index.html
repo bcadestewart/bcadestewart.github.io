@@ -89,12 +89,20 @@
     }
     .toggle { display: flex; gap: 8px; align-items: center; color: var(--text-2); }
     .promo { display: flex; gap: 8px; }
+    .promo[hidden] { display: none; }
     .promo button {
       width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16);
       background: #17171a; color: var(--text); font-size: calc(1.4rem - 1pt); cursor: pointer;
     }
     .note code { font-size: calc(.8125rem - 1pt); }
     .note { margin: 28px 0 0; color: var(--text-2); max-width: 68ch; }
+    .site-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 22px;
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1);
+      color: var(--text-2); font-size: calc(.9rem - 1pt);
+    }
+    .site-footer div { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+    .site-footer a { color: var(--accent); text-underline-offset: .25em; }
     @media (max-width: 760px) {
       .play { grid-template-columns: 1fr; }
     }
@@ -117,6 +125,10 @@
       </div>
     </div>
     <p class="note">The Java project generates moves, runs perft against known positions, and searches with the same negamax shape. This page is that engine in the browser. <code>chess/perft.mjs</code> checks the starting position, the Kiwipete castling position, and scholar’s mate.</p>
+    <footer class="site-footer">
+      <span>Brandon Stewart · San Marcos, Texas</span>
+      <div><a href="../#work">All work</a><a href="../Brandon_Stewart_Resume.pdf">Résumé</a><a href="mailto:bcadestewart@outlook.com">Email me</a></div>
+    </footer>
   </main>
   <script type="module">
     import { apply, choose, legalMoves, outcome, positionKey, squareName, starting } from "./engine.mjs";
@@ -154,7 +166,7 @@
       last = null;
       thinking = false;
       pending = [];
-      promoEl.hidden = true;
+      hidePromo();
       render();
     });
     agentBox.addEventListener("change", () => {
@@ -182,7 +194,7 @@
         selected = -1;
         pending = [];
       }
-      promoEl.hidden = true;
+      hidePromo();
       render();
     }
 
@@ -196,12 +208,14 @@
         button.type = "button";
         button.textContent = GLYPH[`${state.turn}${type}`];
         button.setAttribute("aria-label", `Promote to ${type}`);
-        button.addEventListener("click", () => {
-          promoEl.hidden = true;
-          play(move);
-        });
+        button.addEventListener("click", () => play(move));
         promoEl.append(button);
       }
+    }
+
+    function hidePromo() {
+      promoEl.hidden = true;
+      promoEl.replaceChildren();
     }
 
     function play(move) {
@@ -210,6 +224,7 @@
       history.push(positionKey(state));
       selected = -1;
       pending = [];
+      hidePromo();
       render();
       think();
     }

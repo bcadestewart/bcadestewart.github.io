@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>Brandon Stewart — Software Engineer</title>
-  <meta name="description" content="Portfolio of Brandon Stewart, software engineer building web applications, AI tools, and performance-focused systems.">
+  <meta name="description" content="Portfolio of Brandon Stewart, software engineer building web applications, game tools, and performance-focused systems.">
   <link rel="canonical" href="https://bcadestewart.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bcadestewart.github.io/">
   <meta property="og:title" content="Brandon Stewart — Software Engineer">
-  <meta property="og:description" content="Full-stack applications, AI integrations, and performance-focused systems by Brandon Stewart.">
+  <meta property="og:description" content="Full-stack applications, game tools, and performance-focused systems by Brandon Stewart.">
   <meta property="og:image" content="https://bcadestewart.github.io/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -245,9 +245,8 @@
       padding: 2px 12px; border-radius: 6px; background: rgba(255, 255, 255, .06);
       color: var(--text-3); font-size: calc(.75rem - 1pt); letter-spacing: .01em; white-space: nowrap;
     }
-    .window-body { position: relative; display: block; overflow: hidden; transition: height .55s var(--ease); }
-    .window-body img { width: 100%; height: auto; transition: opacity .2s ease; }
-    .js .window-body img { height: 100%; object-fit: cover; object-position: top center; }
+    .window-body { position: relative; display: block; overflow: hidden; aspect-ratio: 1860 / 1379; }
+    .window-body img { width: 100%; height: 100%; object-fit: contain; object-position: top center; transition: opacity .2s ease; }
     .window-body img.is-swapping { opacity: 0; }
     .segmented {
       display: inline-flex; gap: 4px; margin-top: 18px; padding: 4px;
@@ -424,7 +423,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .hero-name span, .js .hero-lede, .js .hero-actions { animation: none; }
-      .window-body, .window-body img, .js .wordmark { transition: none; }
+      .window-body img, .js .wordmark { transition: none; }
     }
   </style>
 </head>
@@ -448,7 +447,7 @@
       <div class="shell hero-copy">
         <div class="hero-text">
           <h1 class="hero-name" id="intro-title"><span>Brandon</span> <span>Stewart</span></h1>
-          <p class="hero-lede">Software engineer in San Marcos, Texas. Studied computer science and applied mathematics at Texas State.</p>
+          <p class="hero-lede">Software engineer with a computer science degree from Texas State, looking for an early-career role. Based in San Marcos, Texas, and open to relocation.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">See my work</a>
             <a class="btn btn-glass glass" href="Brandon_Stewart_Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -462,7 +461,7 @@
       <div class="shell">
         <div class="section-head">
           <h2 class="section-title" id="work-title">Things I’ve built.</h2>
-          <p>A mix of shipped products, applied AI, and systems projects. Each one started with a question worth solving.</p>
+          <p>A mix of shipped products, game tools, and systems projects. Each one started with a question worth solving.</p>
         </div>
 
         <article class="flagship" id="exilebank" aria-labelledby="exilebank-title" style="scroll-margin-top:90px">
@@ -477,9 +476,9 @@
               </a>
             </div>
             <div class="segmented no-js-hide" role="group" aria-label="Choose an ExileBank screen">
-              <button type="button" aria-pressed="true" data-src="img/exilebank-home.jpg?v=876890d9" data-w="1860" data-h="1379" data-alt="ExileBank’s public homepage with currency prices and seven-day trends">Home</button>
-              <button type="button" aria-pressed="false" data-src="img/exilebank-stash.jpg?v=e8eec135" data-w="1860" data-h="1236" data-alt="A sample inventory worth 535.5 divines, with eight color-coded stash tabs">Sample stash</button>
-              <button type="button" aria-pressed="false" data-src="img/exilebank-wealth.jpg?v=865be08d" data-w="1860" data-h="1146" data-alt="ExileBank chart comparing a sample stash at seven points in time">Wealth chart</button>
+              <button type="button" aria-pressed="true" data-src="img/exilebank-home.jpg?v=876890d9" data-alt="ExileBank’s public homepage with currency prices and seven-day trends">Home</button>
+              <button type="button" aria-pressed="false" data-src="img/exilebank-stash.jpg?v=e8eec135" data-alt="A sample inventory worth 535.5 divines, with eight color-coded stash tabs">Sample stash</button>
+              <button type="button" aria-pressed="false" data-src="img/exilebank-wealth.jpg?v=865be08d" data-alt="ExileBank chart comparing a sample stash at seven points in time">Wealth chart</button>
             </div>
           </div>
           <div class="flagship-copy">
@@ -877,33 +876,31 @@
       modeButtons.forEach((button) => button.addEventListener('click', () => applyMode(button.dataset.mode, true)));
 
       /* ---------- ExileBank screens ---------- */
-      const screenLink = document.querySelector('#screen-link');
       const screenImage = document.querySelector('#screen-image');
       const screenButtons = Array.from(document.querySelectorAll('.segmented button'));
-      let ratio = Number(screenImage.getAttribute('width')) / Number(screenImage.getAttribute('height'));
-      const sizeWindow = () => { screenLink.style.height = `${screenLink.getBoundingClientRect().width / ratio}px`; };
-      sizeWindow();
-      new ResizeObserver(sizeWindow).observe(document.querySelector('.flagship-media'));
+      let screenRequest = 0;
       screenButtons.forEach((button) => {
         button.addEventListener('click', () => {
           if (button.getAttribute('aria-pressed') === 'true') return;
           screenButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+          const request = ++screenRequest;
+          screenImage.classList.remove('is-swapping');
           const next = new Image();
           next.src = button.dataset.src;
           const swap = () => {
-            if (button.getAttribute('aria-pressed') !== 'true') return;
-            ratio = Number(button.dataset.w) / Number(button.dataset.h);
+            if (request !== screenRequest) return;
             screenImage.src = button.dataset.src;
-            screenImage.width = Number(button.dataset.w);
-            screenImage.height = Number(button.dataset.h);
             screenImage.alt = button.dataset.alt;
-            sizeWindow();
             requestAnimationFrame(() => screenImage.classList.remove('is-swapping'));
           };
-          if (reduceMotion.matches) { swap(); return; }
-          screenImage.classList.add('is-swapping');
+          // Keep the current screen up until the next one has loaded, then fade.
           const ready = next.decode ? next.decode().catch(() => {}) : Promise.resolve();
-          Promise.all([ready, new Promise((resolve) => setTimeout(resolve, 180))]).then(swap);
+          ready.then(() => {
+            if (request !== screenRequest) return;
+            if (reduceMotion.matches) { swap(); return; }
+            screenImage.classList.add('is-swapping');
+            setTimeout(swap, 180);
+          });
         });
       });
 

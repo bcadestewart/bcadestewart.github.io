@@ -114,7 +114,9 @@ function drawMap(ctx, nodes, frame, mode, selected) {
   const size = ctx.canvas.width;
   ctx.setTransform(size / 600, 0, 0, size / 600, 0, 0);
   ctx.clearRect(0, 0, 600, 600);
-  ctx.font = '500 11pt ui-monospace, Menlo, monospace';
+  // The map is drawn 600 units wide, so enlarge its labels when it is shown smaller.
+  const label = Math.max(44 / 3, 11 * 600 / (ctx.canvas.clientWidth || 600));
+  ctx.font = `500 ${label}px ui-monospace, Menlo, monospace`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
   ctx.strokeStyle = '#344349';
@@ -277,8 +279,9 @@ function lighting() {
   });
   byId('tip').hidden = false;
   options('lighting-mode', idx => { stop(); setMethod(idx); });
-  setMethod(0);
   panel.hidden = false;
+  setMethod(0);
+  window.addEventListener('resize', refresh);
 }
 
 captures();

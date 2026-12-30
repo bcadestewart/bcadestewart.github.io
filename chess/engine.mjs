@@ -101,10 +101,10 @@ export function apply(state, move) {
 }
 
 export function outcome(state, history) {
-  if (state.half >= 100) return "fifty-move";
-  if (history && history.filter((key) => key === positionKey(state)).length >= 3) return "repetition";
   const moves = legalMoves(state);
   if (moves.length === 0) return inCheck(state) ? "checkmate" : "stalemate";
+  if (state.half >= 100) return "fifty-move";
+  if (history && history.filter((key) => key === positionKey(state)).length >= 3) return "repetition";
   return inCheck(state) ? "check" : "playing";
 }
 

@@ -220,39 +220,40 @@ footer .home{margin-right:auto;font-size:calc(1rem - 1pt);color:var(--text)}
  .image-credit{display:none}.hero-text{padding:max(174px,min(52vw,274px)) 0 36px;min-height:auto}
  .intro{max-width:38ch;font-size:calc(1.045rem - 1pt)}
  h1{font-size:calc(clamp(2.9rem,13.75vw,5rem) - 1pt);margin:.22em 0 .32em}
- .tag,.eyebrow{font-size:calc(.68rem - 1pt);gap:9px}.tag .ico{width:18px;height:18px}
+ .tag,.eyebrow{font-size:max(11px,calc(.68rem - 1pt));gap:9px}.tag .ico{width:18px;height:18px}
  .actions{margin-top:22px;gap:8px;width:100%}
  .actions a{font-size:calc(.895rem - 1pt);padding:12px 13px;gap:8px;flex:auto}
- .summary{gap:20px 14px;padding:24px 0}.summary dt{font-size:calc(.63rem - 1pt)}.summary dd{font-size:calc(.93rem - 1pt)}
- .summary small{display:block;margin-top:3px}
+ .summary{gap:20px 14px;padding:24px 0}.summary dt{font-size:max(11px,calc(.63rem - 1pt))}.summary dd{font-size:calc(.93rem - 1pt)}
+ .summary small{display:block;margin-top:3px;font-size:max(11px,calc(.86em - .14pt))}
  .chapter{padding:50px 0}.chapter-head{gap:16px}.chapter-head>p{font-size:calc(1rem - 1pt)}
  .chapter h2{font-size:calc(clamp(1.85rem,7.5vw,2.5rem) - 1pt)}
  .explanation{grid-template-columns:1fr;gap:24px;margin-top:28px}
- .panel-head,.viewtop{padding:14px 16px;font-size:calc(.655rem - 1pt)}
+ .panel-head,.viewtop{padding:14px 16px;font-size:max(11px,calc(.655rem - 1pt))}
  .strip{padding:0 16px}.strip button{min-height:44px}figcaption{font-size:calc(.845rem - 1pt);padding:12px 16px;min-height:0}
  .enlarge{right:7px;bottom:7px}
  .flow li{padding-left:32px}.flow p,.explanation p,.examples h3+p{font-size:calc(.965rem - 1pt)}
  details{margin-top:24px;padding-inline:15px}.chain{grid-template-columns:1fr;gap:16px}.chain p{margin-top:5px}
  .experiment,.viewer,.bench{border-radius:13px}.experiment{margin-inline:-8px}
- .map-pane{padding:5px 8px 17px}.map-stage{width:min(100%,355px)}.legend{font-size:calc(.62rem - 1pt)}
+ .map-pane{padding:5px 8px 17px}.map-stage{width:min(100%,355px)}.legend{font-size:max(11px,calc(.62rem - 1pt))}
  .controls{padding:18px}.select button,.play-controls button{padding-inline:7px;font-size:calc(.875rem - 1pt);min-height:44px}
- .subhead{font-size:calc(.65rem - 1pt)}.peak strong{font-size:calc(2.65rem - 1pt)}
+ .subhead{font-size:max(11px,calc(.65rem - 1pt))}.peak strong{font-size:calc(2.65rem - 1pt)}
  .chart{padding-top:13px}#graph{height:81px}.change b{display:block}
  .bench{padding:18px}.bench-cap .select{width:100%}.bench-cap .select button{min-width:0}
  .bench-data{flex-direction:column;align-items:stretch;gap:25px;padding:25px 0}
- .bars p span{font-size:calc(.745rem - 1pt)}.meter{gap:11px}.meter b{font-size:calc(.935rem - 1pt)}.meter span{height:14px}
+ .bars p span{font-size:max(11px,calc(.745rem - 1pt))}.meter{gap:11px}.meter b{font-size:calc(.935rem - 1pt)}.meter span{height:14px}
  .savings{width:100%;padding:20px 0 0;border-top:1px solid var(--line);border-left:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:18px}
  .savings strong{font-size:calc(2.45rem - 1pt)}.savings span{font-size:calc(.89rem - 1pt);margin:0}
  .examples article{padding:20px}.examples h3{font-size:calc(1.28rem - 1pt)}.examples h3+p{margin-bottom:20px}
+ .check span{font-size:max(11px,calc(.68rem - 1pt))}kbd{font-size:max(11px,calc(.75rem - 1pt))}
  .about{padding:34px 0}footer .wrap{padding:18px 0 30px}footer .home{width:100%}
 }
 @media(max-width:375px){
  .actions{flex-direction:column;align-items:stretch}.summary dd{font-size:calc(.84rem - 1pt)}
- .tag,.eyebrow,.panel-head{font-size:calc(.61rem - 1pt)}.panel-head .ico{width:16px}
+ .tag,.eyebrow,.panel-head{font-size:max(11px,calc(.61rem - 1pt))}.panel-head .ico{width:16px}
  .controls{padding:13px}.select button,.play-controls button{font-size:calc(.8rem - 1pt);padding-inline:6px}
  .play-controls button{gap:5px}.peak strong{font-size:calc(2.25rem - 1pt)}.subhead{letter-spacing:.025em}
- #verdict{font-size:calc(.7rem - 1pt)}.savings{gap:12px}.savings strong{font-size:calc(2.05rem - 1pt)}
- .threshold{font-size:calc(.75rem - 1pt)}.summary dt{letter-spacing:.05em}.legend{gap:11px}
+ #verdict{font-size:max(11px,calc(.7rem - 1pt))}.savings{gap:12px}.savings strong{font-size:calc(2.05rem - 1pt)}
+ .threshold{font-size:max(11px,calc(.75rem - 1pt))}.summary dt{letter-spacing:.05em}.legend{gap:11px}
 }
 @media(prefers-reduced-motion:no-preference){
  a,button{transition:color .14s,background-color .14s,border-color .14s}

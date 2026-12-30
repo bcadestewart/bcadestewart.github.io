@@ -29,8 +29,19 @@ if (outcome(board) !== "checkmate") {
   console.error(`scholar's mate: ${outcome(board)}`);
 }
 
+const lastMove = fromFen("7k/8/5K2/6Q1/8/8/8/8 w - - 99 80");
+for (const [uci, expected] of [["g5g7", "checkmate"], ["g5g6", "stalemate"], ["g5g1", "fifty-move"]]) {
+  const move = legalMoves(lastMove).find((item) => uciOf(item) === uci);
+  if (!move) throw new Error(`missing ${uci}`);
+  const result = outcome(apply(lastMove, move));
+  if (result !== expected) {
+    failed += 1;
+    console.error(`100th half-move ${uci}: ${result}, expected ${expected}`);
+  }
+}
+
 if (failed) process.exit(1);
-console.log(`${cases.length + 1} checks passed`);
+console.log(`${cases.length + 4} checks passed`);
 
 function uciOf(move) {
   return `${fileRank(move.from)}${fileRank(move.to)}${move.promo || ""}`;

@@ -472,14 +472,14 @@
                 <span class="window-dots"><i></i><i></i><i></i></span>
                 <span class="window-url">exilebank.vercel.app</span>
               </div>
-              <a class="window-body" id="screen-link" href="img/exilebank-home.jpg?v=876890d9" target="_blank" rel="noopener noreferrer" aria-label="Open the home page screenshot at full size">
+              <a class="window-body" id="screen-link" href="https://exilebank.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit the ExileBank website">
                 <img id="screen-image" src="img/exilebank-home.jpg?v=876890d9" width="1860" height="1379" loading="lazy" decoding="async" alt="ExileBank’s public homepage with currency prices and seven-day trends">
               </a>
             </div>
             <div class="segmented no-js-hide" role="group" aria-label="Choose an ExileBank screen">
-              <button type="button" aria-pressed="true" data-src="img/exilebank-home.jpg?v=876890d9" data-w="1860" data-h="1379" data-label="home page" data-alt="ExileBank’s public homepage with currency prices and seven-day trends">Home</button>
-              <button type="button" aria-pressed="false" data-src="img/exilebank-stash.jpg?v=e8eec135" data-w="1860" data-h="1236" data-label="sample stash" data-alt="A sample inventory worth 535.5 divines, with eight color-coded stash tabs">Sample stash</button>
-              <button type="button" aria-pressed="false" data-src="img/exilebank-wealth.jpg?v=865be08d" data-w="1860" data-h="1146" data-label="wealth chart" data-alt="ExileBank chart comparing a sample stash at seven points in time">Wealth chart</button>
+              <button type="button" aria-pressed="true" data-src="img/exilebank-home.jpg?v=876890d9" data-w="1860" data-h="1379" data-alt="ExileBank’s public homepage with currency prices and seven-day trends">Home</button>
+              <button type="button" aria-pressed="false" data-src="img/exilebank-stash.jpg?v=e8eec135" data-w="1860" data-h="1236" data-alt="A sample inventory worth 535.5 divines, with eight color-coded stash tabs">Sample stash</button>
+              <button type="button" aria-pressed="false" data-src="img/exilebank-wealth.jpg?v=865be08d" data-w="1860" data-h="1146" data-alt="ExileBank chart comparing a sample stash at seven points in time">Wealth chart</button>
             </div>
           </div>
           <div class="flagship-copy">
@@ -897,8 +897,6 @@
             screenImage.width = Number(button.dataset.w);
             screenImage.height = Number(button.dataset.h);
             screenImage.alt = button.dataset.alt;
-            screenLink.href = button.dataset.src;
-            screenLink.setAttribute('aria-label', `Open the ${button.dataset.label} screenshot at full size`);
             sizeWindow();
             requestAnimationFrame(() => screenImage.classList.remove('is-swapping'));
           };

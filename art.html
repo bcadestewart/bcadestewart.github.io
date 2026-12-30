@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://bcadestewart.github.io/art.html">
   <meta property="og:title" content="Art — Brandon Stewart">
   <meta property="og:description" content="Selected studio work by Brandon Stewart.">
-  <meta property="og:image" content="https://bcadestewart.github.io/img/art/ram-skull.webp?v=2">
+  <meta property="og:image" content="https://bcadestewart.github.io/img/art/ram-skull.webp?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -147,7 +147,7 @@
     }
     .lightbox::backdrop { background: rgba(0, 0, 0, .93); }
     .lightbox-inner { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 72px clamp(18px, 5vw, 72px) 82px; }
-    .lightbox-image { max-width: 100%; max-height: calc(100vh - 154px); width: auto; height: auto; object-fit: contain; box-shadow: 0 30px 100px rgba(0, 0, 0, .55); }
+    .lightbox-image { width: min(100%, var(--w), (100vh - 154px) * var(--ratio)); height: auto; aspect-ratio: var(--ratio); box-shadow: 0 30px 100px rgba(0, 0, 0, .55); }
     .lightbox-title { position: absolute; left: clamp(20px, 4vw, 56px); bottom: 28px; margin: 0; color: var(--text-2); font-size: calc(.9375rem - 1pt); }
     .lightbox-close, .lightbox-nav {
       position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px;
@@ -223,70 +223,70 @@
       <div class="shell gallery">
         <figure class="art-card featured">
           <button class="art-open" type="button" data-title="Ram Skull" aria-label="Open Ram Skull in full screen">
-            <img src="img/art/ram-skull.webp?v=2" width="1600" height="1200" alt="Dense black ink drawing of a ram skull resting among rocks" fetchpriority="high">
+            <img src="img/art/ram-skull.webp?v=3" srcset="img/art/ram-skull-800.webp 800w, img/art/ram-skull-1200.webp 1200w, img/art/ram-skull.webp?v=3 1584w" sizes="(max-width: 1440px) 90vw, 1320px" width="1584" height="1181" alt="Dense black ink drawing of a ram skull resting among rocks" fetchpriority="high">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Ram Skull</h2><span class="art-number">01</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Ink Study I" aria-label="Open Ink Study I in full screen">
-            <img src="img/art/ink-tree-study.webp" width="1013" height="1800" alt="Monochrome ink drawing centered on a twisting tree with abstract figures" loading="lazy">
+            <img src="img/art/ink-tree-study.webp?v=2" srcset="img/art/ink-tree-study-480.webp 480w, img/art/ink-tree-study-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="977" height="1254" alt="Monochrome ink drawing centered on a twisting tree with abstract figures" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Ink Study I</h2><span class="art-number">02</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Portrait Study" aria-label="Open Portrait Study in full screen">
-            <img src="img/art/portrait-collage.webp" width="1013" height="1800" alt="Saturated abstract profile filled with layered scenes and colorful shapes" loading="lazy">
+            <img src="img/art/portrait-collage.webp?v=2" srcset="img/art/portrait-collage-480.webp 480w, img/art/portrait-collage-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="956" height="1229" alt="Saturated abstract profile filled with layered scenes and colorful shapes" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Portrait Study</h2><span class="art-number">03</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Pointillist Study" aria-label="Open Pointillist Study in full screen">
-            <img src="img/art/pointillist-study.webp" width="1397" height="1800" alt="Fine dot-and-line drawing of layered biomorphic forms" loading="lazy">
+            <img src="img/art/pointillist-study.webp?v=2" srcset="img/art/pointillist-study-480.webp 480w, img/art/pointillist-study-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="1317" height="1700" alt="Fine dot-and-line drawing of layered biomorphic forms" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Pointillist Study</h2><span class="art-number">04</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Ink Study II" aria-label="Open Ink Study II in full screen">
-            <img src="img/art/ink-study.webp" width="1013" height="1800" alt="Vertical black ink drawing of tangled organic and mechanical forms" loading="lazy">
+            <img src="img/art/ink-study.webp?v=2" srcset="img/art/ink-study-480.webp 480w, img/art/ink-study-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="944" height="1223" alt="Vertical black ink drawing of tangled organic and mechanical forms" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Ink Study II</h2><span class="art-number">05</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Blue Waves" aria-label="Open Blue Waves in full screen">
-            <img src="img/art/blue-waves.webp" width="1013" height="1800" alt="Blue and green abstract painting with layered sweeping forms" loading="lazy">
+            <img src="img/art/blue-waves.webp?v=2" srcset="img/art/blue-waves-480.webp 480w, img/art/blue-waves-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="919" height="677" alt="Blue and green abstract painting with layered sweeping forms" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Blue Waves</h2><span class="art-number">06</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Color Study I" aria-label="Open Color Study I in full screen">
-            <img src="img/art/abstract-study.webp" width="1800" height="1013" alt="Small red, blue, and green abstract painting with eye-like forms" loading="lazy">
+            <img src="img/art/abstract-study.webp?v=2" srcset="img/art/abstract-study-480.webp 480w, img/art/abstract-study-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="1122" height="758" alt="Small red, blue, and green abstract painting with eye-like forms" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Color Study I</h2><span class="art-number">07</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Aspen Trees" aria-label="Open Aspen Trees in full screen">
-            <img src="img/art/aspen-trees.webp" width="1800" height="1013" alt="Loose watercolor landscape with a blue-green tree, mountains, and warm brushwork" loading="lazy">
+            <img src="img/art/aspen-trees.webp?v=2" srcset="img/art/aspen-trees-480.webp 480w, img/art/aspen-trees-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="1201" height="818" alt="Loose watercolor landscape with a blue-green tree, mountains, and warm brushwork" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Aspen Trees</h2><span class="art-number">08</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Skull" aria-label="Open Skull in full screen">
-            <img src="img/art/skull-study.webp" width="1800" height="1013" alt="Black and white profile of a skull and branching tree against a dark sky" loading="lazy">
+            <img src="img/art/skull-study.webp?v=2" srcset="img/art/skull-study-480.webp 480w, img/art/skull-study-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="1000" height="1400" alt="Black and white profile of a skull and branching tree against a dark sky" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Skull</h2><span class="art-number">09</span></figcaption>
         </figure>
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Color Study II" aria-label="Open Color Study II in full screen">
-            <img src="img/art/color-study.webp" width="1013" height="1800" alt="Vivid geometric abstract painting in warm and cool colors" loading="lazy">
+            <img src="img/art/color-study.webp?v=2" srcset="img/art/color-study-480.webp 480w, img/art/color-study-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="968" height="1196" alt="Vivid geometric abstract painting in warm and cool colors" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Color Study II</h2><span class="art-number">10</span></figcaption>
         </figure>
@@ -344,14 +344,23 @@
       const dialogTitle = dialog.querySelector('.lightbox-title');
       const openers = Array.from(document.querySelectorAll('.art-open'));
       let current = 0;
+      let imageRequest = 0;
       let lastOpener = null;
 
       const show = (index) => {
         current = (index + openers.length) % openers.length;
         const opener = openers[current];
         const image = opener.querySelector('img');
+        // Show the copy already on the page, then swap in the full-size file at the same size.
+        const width = image.getAttribute('width');
+        dialogImage.style.setProperty('--w', `${width}px`);
+        dialogImage.style.setProperty('--ratio', width / image.getAttribute('height'));
         dialogImage.src = image.currentSrc || image.src;
         dialogImage.alt = image.alt;
+        const request = ++imageRequest;
+        const full = new Image();
+        full.src = image.src;
+        full.decode().then(() => { if (request === imageRequest) dialogImage.src = full.src; }, () => {});
         dialogTitle.textContent = opener.dataset.title;
       };
       openers.forEach((opener, index) => opener.addEventListener('click', () => {
@@ -370,6 +379,7 @@
       });
       dialog.addEventListener('close', () => {
         document.body.classList.remove('has-dialog');
+        imageRequest += 1;
         dialogImage.removeAttribute('src');
         if (lastOpener) lastOpener.focus();
       });

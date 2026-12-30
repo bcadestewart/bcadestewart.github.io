@@ -147,7 +147,7 @@
     }
     .lightbox::backdrop { background: rgba(0, 0, 0, .93); }
     .lightbox-inner { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 72px clamp(18px, 5vw, 72px) 82px; }
-    .lightbox-image { width: min(100%, var(--w), (100vh - 154px) * var(--ratio)); height: auto; aspect-ratio: var(--ratio); box-shadow: 0 30px 100px rgba(0, 0, 0, .55); }
+    .lightbox-image { width: min(100%, var(--w), (100vh - 154px) * var(--ratio)); height: auto; aspect-ratio: var(--ratio); object-fit: contain; box-shadow: 0 30px 100px rgba(0, 0, 0, .55); }
     .lightbox-title { position: absolute; left: clamp(20px, 4vw, 56px); bottom: 28px; margin: 0; color: var(--text-2); font-size: calc(.9375rem - 1pt); }
     .lightbox-close, .lightbox-nav {
       position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px;
@@ -286,7 +286,7 @@
 
         <figure class="art-card">
           <button class="art-open" type="button" data-title="Color Study II" aria-label="Open Color Study II in full screen">
-            <img src="img/art/color-study.webp?v=2" srcset="img/art/color-study-480.webp 480w, img/art/color-study-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="968" height="1196" alt="Vivid geometric abstract painting in warm and cool colors" loading="lazy">
+            <img src="img/art/color-study.webp?v=2" srcset="img/art/color-study-480.webp 480w, img/art/color-study-840.webp 840w" sizes="(max-width: 640px) 90vw, (max-width: 900px) 44vw, (max-width: 1440px) 29vw, 417px" width="968" height="1316" alt="Vivid geometric abstract painting in warm and cool colors" loading="lazy">
           </button>
           <figcaption class="art-caption"><h2 class="art-name">Color Study II</h2><span class="art-number">10</span></figcaption>
         </figure>

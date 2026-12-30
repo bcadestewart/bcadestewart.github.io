@@ -117,11 +117,11 @@
       <div class="board" id="board" role="grid" aria-label="Chessboard"></div>
       <div class="side">
         <p class="status" id="status">White to move</p>
-        <div class="promo" id="promo" hidden></div>
         <div class="actions">
           <button class="btn" id="restart" type="button">New game</button>
           <label class="toggle"><input id="agent" type="checkbox" checked> Play the agent</label>
         </div>
+        <div class="promo" id="promo" hidden></div>
       </div>
     </div>
     <p class="note">The Java project generates moves, runs perft against known positions, and searches with the same negamax shape. This page is that engine in the browser. <code>chess/perft.mjs</code> checks the starting position, the Kiwipete castling position, and scholar’s mate.</p>
